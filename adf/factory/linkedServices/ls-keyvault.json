@@ -1,0 +1,17 @@
+{
+  "name": "ls-keyvault",
+  "properties": {
+    "type": "AzureKeyVault",
+    "typeProperties": {
+      "baseUrl": {
+        "type": "Expression",
+        "value": "@linkedService().baseUrl"
+      }
+    },
+    "parameters": {
+      "baseUrl": {
+        "type": "String"
+      }
+    }
+  }
+}

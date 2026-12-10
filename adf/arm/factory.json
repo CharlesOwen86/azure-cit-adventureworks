@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "factoryName": { "type": "string" },
+    "location": { "type": "string", "defaultValue": "eastus" },
+    "sqlServer": { "type": "string" },
+    "sqlDatabase": { "type": "string", "defaultValue": "AdventureWorksLT" },
+    "sqlUser": { "type": "string" },
+    "sqlPasswordSecretName": { "type": "string", "defaultValue": "onprem-sql-password" },
+    "keyVaultBaseUrl": { "type": "string" },
+    "storageAccount": { "type": "string" },
+    "databricksWorkspaceUrl": { "type": "string" },
+    "databricksClusterId": { "type": "string" },
+    "databricksTokenSecretName": { "type": "string", "defaultValue": "databricks-pat" },
+    "synapseSqlEndpoint": { "type": "string" },
+    "synapseDatabase": { "type": "string", "defaultValue": "saleslt" }
+  },
+  "variables": {
+    "selfHostedIrName": "ir-onprem-sql"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.DataFactory/factories",
+      "apiVersion": "2018-06-01",
+      "name": "[parameters('factoryName')]",
+      "location": "[parameters('location')]",
+      "identity": { "type": "SystemAssigned" },
+      "properties": {
+        "globalParameters": {
+          "sqlServer": { "type": "String", "value": "[parameters('sqlServer')]" },
+          "sqlDatabase": { "type": "String", "value": "[parameters('sqlDatabase')]" },
+          "storageAccount": { "type": "String", "value": "[parameters('storageAccount')]" },
+          "keyVaultBaseUrl": { "type": "String", "value": "[parameters('keyVaultBaseUrl')]" }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/integrationRuntimes",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(parameters('factoryName'), '/', variables('selfHostedIrName'))]",
+      "dependsOn": ["[resourceId('Microsoft.DataFactory/factories', parameters('factoryName'))]"],
+      "properties": {
+        "type": "SelfHosted",
+        "description": "SHIR for on-prem SQL Server."
+      }
+    }
+  ],
+  "outputs": {
+    "factoryId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.DataFactory/factories', parameters('factoryName'))]"
+    },
+    "principalId": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.DataFactory/factories', parameters('factoryName')), '2018-06-01', 'Full').identity.principalId]"
+    }
+  }
+}

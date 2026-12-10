@@ -1,0 +1,201 @@
+{
+  "name": "pl-cit-adventureworks",
+  "properties": {
+    "description": "On-prem SalesLT -> ADLS layer1 -> Databricks layer2 -> Synapse reporting views.",
+    "parameters": {
+      "layer1Container": { "type": "String", "defaultValue": "layer1" },
+      "layer2Container": { "type": "String", "defaultValue": "layer2" },
+      "storageAccount": { "type": "String" },
+      "databricksFolder": { "type": "String", "defaultValue": "/Workspace/cit-adventureworks" },
+      "synapseProc": { "type": "String", "defaultValue": "[dbo].[sp_refresh_reporting_views]" }
+    },
+    "activities": [
+      {
+        "name": "LookupSalesLtTables",
+        "type": "Lookup",
+        "dependsOn": [],
+        "policy": { "timeout": "0.00:05:00", "retry": 0, "retryIntervalInSeconds": 30, "secureOutput": false, "secureInput": false },
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": "SELECT sch.name AS schema_name, tbl.name AS table_name FROM sys.tables AS tbl INNER JOIN sys.schemas AS sch ON sch.schema_id = tbl.schema_id WHERE sch.name = N'SalesLT' AND tbl.is_ms_shipped = 0 ORDER BY sch.name, tbl.name;",
+            "queryTimeout": "02:00:00",
+            "partitionOption": "None"
+          },
+          "dataset": {
+            "referenceName": "ds-onprem-sql-query",
+            "type": "DatasetReference",
+            "parameters": {
+              "schemaName": "SalesLT",
+              "tableName": "Customer"
+            }
+          },
+          "firstRowOnly": false
+        }
+      },
+      {
+        "name": "ForEachSalesLtTable",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "LookupSalesLtTables",
+            "dependencyConditions": ["Succeeded"]
+          }
+        ],
+        "typeProperties": {
+          "items": {
+            "value": "@activity('LookupSalesLtTables').output.value",
+            "type": "Expression"
+          },
+          "isSequential": false,
+          "batchCount": 4,
+          "activities": [
+            {
+              "name": "CopyTableToLayer1",
+              "type": "Copy",
+              "policy": { "timeout": "0.00:30:00", "retry": 1, "retryIntervalInSeconds": 30, "secureOutput": false, "secureInput": false },
+              "typeProperties": {
+                "source": {
+                  "type": "SqlServerSource",
+                  "sqlReaderQuery": {
+                    "value": "SELECT * FROM [@{item().schema_name}].[@{item().table_name}]",
+                    "type": "Expression"
+                  }
+                },
+                "sink": {
+                  "type": "ParquetSink",
+                  "storeSettings": {
+                    "type": "AzureBlobFSWriteSettings"
+                  },
+                  "formatSettings": {
+                    "type": "ParquetWriteSettings"
+                  }
+                },
+                "enableStaging": false,
+                "translator": {
+                  "type": "TabularTranslator",
+                  "typeConversion": true,
+                  "typeConversionSettings": {
+                    "allowDataTruncation": true,
+                    "treatBooleanAsNumber": false
+                  }
+                }
+              },
+              "inputs": [
+                {
+                  "referenceName": "ds-onprem-sql-query",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "schemaName": { "value": "@item().schema_name", "type": "Expression" },
+                    "tableName": { "value": "@item().table_name", "type": "Expression" }
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "referenceName": "ds-adls-layer1-parquet",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "container": { "value": "@pipeline().parameters.layer1Container", "type": "Expression" },
+                    "schemaName": { "value": "@item().schema_name", "type": "Expression" },
+                    "tableName": { "value": "@item().table_name", "type": "Expression" }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "DatabricksMount",
+        "type": "DatabricksNotebook",
+        "dependsOn": [
+          {
+            "activity": "ForEachSalesLtTable",
+            "dependencyConditions": ["Succeeded"]
+          }
+        ],
+        "policy": { "timeout": "0.00:20:00", "retry": 0, "retryIntervalInSeconds": 30, "secureOutput": false, "secureInput": false },
+        "typeProperties": {
+          "notebookPath": {
+            "value": "@concat(pipeline().parameters.databricksFolder, '/01_mount_adls')",
+            "type": "Expression"
+          },
+          "baseParameters": {
+            "storage_account": { "value": "@pipeline().parameters.storageAccount", "type": "Expression" },
+            "layer1_container": { "value": "@pipeline().parameters.layer1Container", "type": "Expression" },
+            "layer2_container": { "value": "@pipeline().parameters.layer2Container", "type": "Expression" }
+          }
+        },
+        "linkedServiceName": {
+          "referenceName": "ls-databricks",
+          "type": "LinkedServiceReference"
+        }
+      },
+      {
+        "name": "DatabricksCurateLayer2",
+        "type": "DatabricksNotebook",
+        "dependsOn": [
+          {
+            "activity": "DatabricksMount",
+            "dependencyConditions": ["Succeeded"]
+          }
+        ],
+        "policy": { "timeout": "0.01:00:00", "retry": 0, "retryIntervalInSeconds": 30, "secureOutput": false, "secureInput": false },
+        "typeProperties": {
+          "notebookPath": {
+            "value": "@concat(pipeline().parameters.databricksFolder, '/02_layer1_to_layer2')",
+            "type": "Expression"
+          }
+        },
+        "linkedServiceName": {
+          "referenceName": "ls-databricks",
+          "type": "LinkedServiceReference"
+        }
+      },
+      {
+        "name": "DatabricksQuality",
+        "type": "DatabricksNotebook",
+        "dependsOn": [
+          {
+            "activity": "DatabricksCurateLayer2",
+            "dependencyConditions": ["Succeeded"]
+          }
+        ],
+        "policy": { "timeout": "0.00:20:00", "retry": 0, "retryIntervalInSeconds": 30, "secureOutput": false, "secureInput": false },
+        "typeProperties": {
+          "notebookPath": {
+            "value": "@concat(pipeline().parameters.databricksFolder, '/03_quality_checks')",
+            "type": "Expression"
+          }
+        },
+        "linkedServiceName": {
+          "referenceName": "ls-databricks",
+          "type": "LinkedServiceReference"
+        }
+      },
+      {
+        "name": "SynapseRefreshViews",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "DatabricksQuality",
+            "dependencyConditions": ["Succeeded"]
+          }
+        ],
+        "policy": { "timeout": "0.00:20:00", "retry": 0, "retryIntervalInSeconds": 30, "secureOutput": false, "secureInput": false },
+        "typeProperties": {
+          "storedProcedureName": {
+            "value": "@pipeline().parameters.synapseProc",
+            "type": "Expression"
+          }
+        },
+        "linkedServiceName": {
+          "referenceName": "ls-synapse-sql",
+          "type": "LinkedServiceReference"
+        }
+      }
+    ],
+    "annotations": ["cit", "adventureworks", "layer1", "layer2"]
+  }
+}

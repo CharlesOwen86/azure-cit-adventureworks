@@ -1,0 +1,39 @@
+{
+  "name": "ls-databricks",
+  "properties": {
+    "type": "AzureDatabricks",
+    "typeProperties": {
+      "domain": {
+        "type": "Expression",
+        "value": "@linkedService().workspaceUrl"
+      },
+      "existingClusterId": {
+        "type": "Expression",
+        "value": "@linkedService().clusterId"
+      },
+      "accessToken": {
+        "type": "AzureKeyVaultSecret",
+        "store": {
+          "referenceName": "ls-keyvault",
+          "type": "LinkedServiceReference",
+          "parameters": {
+            "baseUrl": {
+              "type": "Expression",
+              "value": "@linkedService().keyVaultBaseUrl"
+            }
+          }
+        },
+        "secretName": {
+          "type": "Expression",
+          "value": "@linkedService().databricksTokenSecretName"
+        }
+      }
+    },
+    "parameters": {
+      "workspaceUrl": { "type": "String" },
+      "clusterId": { "type": "String" },
+      "keyVaultBaseUrl": { "type": "String" },
+      "databricksTokenSecretName": { "type": "String" }
+    }
+  }
+}

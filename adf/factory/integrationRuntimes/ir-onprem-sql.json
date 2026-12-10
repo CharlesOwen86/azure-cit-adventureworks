@@ -1,0 +1,7 @@
+{
+  "name": "ir-onprem-sql",
+  "properties": {
+    "type": "SelfHosted",
+    "description": "Self-hosted IR on the machine that hosts on-prem SQL Server (Chris In Tech Part 3)."
+  }
+}

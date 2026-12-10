@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "prefix": { "value": "citaw" },
+    "environment": { "value": "dev" },
+    "enableStorage": { "value": false },
+    "enableDataFactory": { "value": false },
+    "enableKeyVault": { "value": false },
+    "enableDatabricks": { "value": false },
+    "enableSynapse": { "value": false },
+    "sqlServer": { "value": "onprem-sql.ridgeway.local" },
+    "sqlDatabase": { "value": "AdventureWorksLT" }
+  }
+}

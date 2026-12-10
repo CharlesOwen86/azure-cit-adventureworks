@@ -1,0 +1,31 @@
+{
+  "name": "tr-daily",
+  "properties": {
+    "description": "Nightly full refresh so on-prem updates show up in Power BI the next morning.",
+    "type": "ScheduleTrigger",
+    "typeProperties": {
+      "recurrence": {
+        "frequency": "Day",
+        "interval": 1,
+        "startTime": "2024-03-01T07:00:00Z",
+        "timeZone": "UTC",
+        "schedule": {
+          "hours": [7],
+          "minutes": [0]
+        }
+      }
+    },
+    "pipelines": [
+      {
+        "pipelineReference": {
+          "referenceName": "pl-cit-adventureworks",
+          "type": "PipelineReference"
+        },
+        "parameters": {
+          "layer1Container": "layer1",
+          "layer2Container": "layer2"
+        }
+      }
+    ]
+  }
+}

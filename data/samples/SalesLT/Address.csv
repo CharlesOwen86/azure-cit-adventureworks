@@ -1,0 +1,6 @@
+AddressID,AddressLine1,AddressLine2,City,StateProvince,CountryRegion,PostalCode,rowguid,ModifiedDate
+1,14 Harbor Lane,,Portland,Oregon,United States,97201,aaaaaaaa-1111-4000-8000-000000000001,2024-03-01T00:00:00
+2,880 Rainier Ave S,Suite 12,Seattle,Washington,United States,98144,aaaaaaaa-1111-4000-8000-000000000002,2024-03-01T00:00:00
+3,201 Willamette St,,Eugene,Oregon,United States,97401,aaaaaaaa-1111-4000-8000-000000000003,2024-03-02T00:00:00
+4,5 Oak St,,Hood River,Oregon,United States,97031,aaaaaaaa-1111-4000-8000-000000000004,2024-03-02T00:00:00
+5,440 Pacific Ave,,Tacoma,Washington,United States,98402,aaaaaaaa-1111-4000-8000-000000000005,2024-03-03T00:00:00

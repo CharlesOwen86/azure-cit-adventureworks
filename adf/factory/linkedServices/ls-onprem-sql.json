@@ -1,0 +1,40 @@
+{
+  "name": "ls-onprem-sql",
+  "properties": {
+    "type": "SqlServer",
+    "connectVia": {
+      "referenceName": "ir-onprem-sql",
+      "type": "IntegrationRuntimeReference"
+    },
+    "typeProperties": {
+      "connectionString": {
+        "type": "SecureString",
+        "value": "Integrated Security=False;Data Source=@{linkedService().sqlServer};Initial Catalog=@{linkedService().sqlDatabase};User ID=@{linkedService().sqlUser}"
+      },
+      "password": {
+        "type": "AzureKeyVaultSecret",
+        "store": {
+          "referenceName": "ls-keyvault",
+          "type": "LinkedServiceReference",
+          "parameters": {
+            "baseUrl": {
+              "type": "Expression",
+              "value": "@linkedService().keyVaultBaseUrl"
+            }
+          }
+        },
+        "secretName": {
+          "type": "Expression",
+          "value": "@linkedService().sqlPasswordSecretName"
+        }
+      }
+    },
+    "parameters": {
+      "sqlServer": { "type": "String" },
+      "sqlDatabase": { "type": "String" },
+      "sqlUser": { "type": "String" },
+      "keyVaultBaseUrl": { "type": "String" },
+      "sqlPasswordSecretName": { "type": "String" }
+    }
+  }
+}

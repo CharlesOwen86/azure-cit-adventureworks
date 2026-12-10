@@ -1,0 +1,13 @@
+project_name = "citaw"
+environment  = "dev"
+location     = "eastus"
+
+# Leave these false unless you intend to create Azure resources.
+enable_storage      = false
+enable_key_vault    = false
+enable_data_factory = false
+enable_databricks   = false
+enable_synapse      = false
+
+sql_server   = "onprem-sql.ridgeway.local"
+sql_database = "AdventureWorksLT"

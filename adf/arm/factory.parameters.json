@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "factoryName": { "value": "adf-cit-aw-dev" },
+    "location": { "value": "eastus" },
+    "sqlServer": { "value": "onprem-sql.ridgeway.local" },
+    "sqlDatabase": { "value": "AdventureWorksLT" },
+    "sqlUser": { "value": "adf_reader" },
+    "sqlPasswordSecretName": { "value": "onprem-sql-password" },
+    "keyVaultBaseUrl": { "value": "https://kv-cit-aw-dev.vault.azure.net/" },
+    "storageAccount": { "value": "stcitawdev" },
+    "databricksWorkspaceUrl": { "value": "https://adb-0000000000000000.00.azuredatabricks.net" },
+    "databricksClusterId": { "value": "0000-000000-xxxxxxxx" },
+    "databricksTokenSecretName": { "value": "databricks-pat" },
+    "synapseSqlEndpoint": { "value": "syn-cit-aw-dev.sql.azuresynapse.net" },
+    "synapseDatabase": { "value": "saleslt" }
+  }
+}

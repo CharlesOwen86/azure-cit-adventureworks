@@ -1,0 +1,16 @@
+{
+  "name": "ls-synapse-sql",
+  "properties": {
+    "type": "AzureSqlDW",
+    "typeProperties": {
+      "connectionString": {
+        "type": "Expression",
+        "value": "Data Source=@{linkedService().sqlEndpoint};Initial Catalog=@{linkedService().databaseName};Encrypt=True"
+      }
+    },
+    "parameters": {
+      "sqlEndpoint": { "type": "String" },
+      "databaseName": { "type": "String" }
+    }
+  }
+}

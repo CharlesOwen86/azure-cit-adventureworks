@@ -1,0 +1,7 @@
+ProductID,Name,ProductNumber,Color,StandardCost,ListPrice,Size,Weight,ProductCategoryID,ProductModelID,SellStartDate,SellEndDate,DiscontinuedDate,ThumbnailPhotoFileName,rowguid,ModifiedDate
+7001,Ridgeway Trail 29er,BK-RT29-BLK,Black,890.00,1499.00,M,12.40,5,21,2024-02-01T00:00:00,,,rt29.png,abababab-1111-4000-8000-000000007001,2024-02-01T00:00:00
+7002,Harbor Cruiser,BK-HC56-BLU,Blue,1020.00,1799.00,54,9.10,6,22,2024-02-01T00:00:00,,,hc56.png,abababab-1111-4000-8000-000000007002,2024-02-01T00:00:00
+7003,Summit Fork Carbon,FK-SM-CAR,,210.00,389.00,,0.48,2,23,2024-02-01T00:00:00,,,fork.png,abababab-1111-4000-8000-000000007003,2024-02-01T00:00:00
+7004,Ridgeway Jersey,CL-RJ-M,Green,22.00,64.00,M,0.18,3,24,2024-02-01T00:00:00,,,jersey.png,abababab-1111-4000-8000-000000007004,2024-02-01T00:00:00
+7005,Bottle Cage Alloy,AC-BC-ALY,Silver,4.20,14.99,,0.05,4,24,2024-02-01T00:00:00,,,cage.png,abababab-1111-4000-8000-000000007005,2024-02-01T00:00:00
+7006,Trail Pedal Set,CP-PD-TRL,Black,31.00,79.00,,0.36,2,23,2024-02-01T00:00:00,,,pedal.png,abababab-1111-4000-8000-000000007006,2024-02-01T00:00:00

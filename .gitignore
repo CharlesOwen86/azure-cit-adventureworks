@@ -1,0 +1,56 @@
+# Secrets and local config
+.env
+*.pem
+*.key
+credentials
+terraform.tfvars
+!terraform/terraform.tfvars.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.envrc
+
+# Tests / coverage
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Lake products (keep committed samples under data/samples)
+data/lake/layer1/**
+!data/lake/layer1/.gitkeep
+data/lake/layer2/**
+!data/lake/layer2/.gitkeep
+
+# Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+node_modules/
+.env.*
+!.env.example
+.vs/
+logs/
+.ipynb_checkpoints/
+*.user
+*.pbix

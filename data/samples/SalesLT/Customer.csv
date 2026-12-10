@@ -1,0 +1,6 @@
+CustomerID,Title,FirstName,MiddleName,LastName,CompanyName,SalesPerson,EmailAddress,Phone,rowguid,ModifiedDate
+1001,Ms.,  Maya,A.,Okonkwo,Cascade Outfitters,adventure-works\jae0,maya.okonkwo@cascade.example,503-555-0144,bbbbbbbb-1111-4000-8000-000000000001,2024-03-01T00:00:00
+1002,Mr.,Jonah,,Hale,Rainier Pedal Co,adventure-works\linda3,jonah.hale@rainier.example,206-555-0171,bbbbbbbb-1111-4000-8000-000000000002,2024-03-01T00:00:00
+1003,Dr.,Priya,K,Shah,Willamette Wheelworks,adventure-works\jae0,priya.shah@willamette.example,541-555-0108,bbbbbbbb-1111-4000-8000-000000000003,2024-03-02T00:00:00
+1004,Mr.,Luis,R.,Herrera,Columbia Gorge Cycles,adventure-works\shu0,luis.herrera@gorge.example,541-555-0199,bbbbbbbb-1111-4000-8000-000000000004,2024-03-02T00:00:00
+1005,Ms.,Elena,,Rossi,Sound Bikes,adventure-works\linda3,elena.rossi@sound.example,253-555-0160,bbbbbbbb-1111-4000-8000-000000000005,2024-03-03T00:00:00
